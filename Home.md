@@ -1,7 +1,7 @@
 Welcome to the openalpr wiki!
 This repogitory was forked from openalpr/openalpr
 
-# Install OpenALPR with lastest Tesseract-OCR
+# Install OpenALPR with lastest Tesseract-OCR and CUDA support
 
 1. Make sure that dependencies and required tools are installed
   * `sudo apt-get install --assume-yes libpng12-dev libjpeg62-dev libtiff4-dev zlib1g-dev`
@@ -16,9 +16,13 @@ This repogitory was forked from openalpr/openalpr
 
 3. download and install leptonica and tesseract-ocr
   * tesseract-ocr requires leptonica and at least one language package.  
-  * http://www.leptonica.org/source/leptonica-1.70.tar.gz
-  * https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz
-  * https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
+  * ~~http://www.leptonica.org/source/leptonica-1.70.tar.gz~~
+  * __https://github.com/DanBloomberg/leptonica__
+  * ~~https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz~~
+  * __https://github.com/tesseract-ocr/tesseract__
+  * ~~https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz~~
+  * __https://github.com/tesseract-ocr/tessdata__
+  * __check Tesseract and leptonica version dependencies [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling).__
   * move the downloaded tarballs to some directory. I will assume that they are located at /usr/local/src/openalpr/. 
  
 4. unpack the tarballs: 
