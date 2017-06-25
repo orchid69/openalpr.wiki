@@ -17,21 +17,22 @@ This repogitory was forked from openalpr/openalpr
 3. download and install leptonica and tesseract-ocr
   * tesseract-ocr requires leptonica and at least one language package.  
   * ~~http://www.leptonica.org/source/leptonica-1.70.tar.gz~~
-  * __https://github.com/DanBloomberg/leptonica__
   * ~~https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz~~
-  * __https://github.com/tesseract-ocr/tesseract__
   * ~~https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz~~
+  * __https://github.com/DanBloomberg/leptonica__
+  * __https://github.com/tesseract-ocr/tesseract__
   * __https://github.com/tesseract-ocr/tessdata__
   * __check Tesseract and leptonica version dependencies [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling).__
-  * move the downloaded tarballs to some directory. I will assume that they are located at /usr/local/src/openalpr/. 
+  * ~~move the downloaded tarballs to some directory. I will assume that they are located at /usr/local/src/openalpr/. ~~
  
 4. unpack the tarballs: 
-  * tar xf /usr/local/src/openalpr/tesseract-ocr-3.02.02.tar.gz 
-  * tar xf /usr/local/src/openalpr/tesseract-ocr-3.02.02.eng.tar.gz
-  * tar xf /usr/local/src/openalpr/leptonica-1.70.tar.gz
+  * ~~tar xf /usr/local/src/openalpr/tesseract-ocr-3.02.02.tar.gz ~~
+  * ~~tar xf /usr/local/src/openalpr/tesseract-ocr-3.02.02.eng.tar.gz~~
+  * ~~tar xf /usr/local/src/openalpr/leptonica-1.70.tar.gz~~
  
 5. compile leptonica:
-  * cd  /usr/local/src/openalpr/leptonica-1.70/
+  * ~~cd  /usr/local/src/openalpr/leptonica-1.70/~~
+  * `cd _your_leptonica_directory_`
   * ./configure --prefix=/usr/local
   * make
   * make install
