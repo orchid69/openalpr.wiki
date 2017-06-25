@@ -14,14 +14,14 @@ This repogitory was forked from openalpr/openalpr
   * http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html  
   * __Compile with -D WITH_CUDA=ON__
 
-3. download and install leptonica and tesseract-ocr
+### 3. download and install leptonica and tesseract-ocr
   * tesseract-ocr requires leptonica and at least one language package.  
   * https://github.com/DanBloomberg/leptonica
   * https://github.com/tesseract-ocr/tesseract
   * https://github.com/tesseract-ocr/tessdata
   * check Tesseract and leptonica version dependencies [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling).
  
-4. compile leptonica:
+### 4. compile leptonica:
   * __You must exec `./autobuild` brefore `./configure`.__ See this [issue](https://github.com/tesseract-ocr/tesseract/issues/957) for more details.
 ```
   git clone https://github.com/DanBloomberg/leptonica
@@ -32,7 +32,7 @@ This repogitory was forked from openalpr/openalpr
   sudo make install 
 ```
 
-5. compile tesseract:
+### 5. compile tesseract:
 * Ensure that leptonica and tesseract are corrrect version [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling)
 ```
   git clone https://github.com/tesseract-ocr/tesseract
@@ -43,12 +43,12 @@ This repogitory was forked from openalpr/openalpr
   sudo make install
   sudo ldconfig
 ```
-6. clone openalpr repo
+### 6. clone openalpr repo
 ```
   git clone https://github.com/openalpr/openalpr.git
 ```
 
-7. update CMakeLists.txt and compile openalpr
+### 7. update CMakeLists.txt and compile openalpr
 ```
   cd openalpr/src
 ```
@@ -67,6 +67,6 @@ This repogitory was forked from openalpr/openalpr
   make
 ```
 
-8. check CUDA support works
+### 8. check CUDA support works
 ```
 ```
