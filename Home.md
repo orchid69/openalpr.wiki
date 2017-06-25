@@ -2,6 +2,19 @@ Welcome to the openalpr wiki!
 This repogitory was forked from openalpr/openalpr
 
 # Install OpenALPR with lastest Tesseract-OCR and CUDA support
+## My environments
+  * OS: Debian jessie or Ubuntu 14.04
+  * GPU: GeForce GTX 1080Ti
+  * Leptonica: 1.74.3
+  * Tesseract: 4.00
+  * CUDA: 8.0
+  * OpenCV: 2.4.13
+  * OpenALPR: 2.3.0
+
+## Install
+
+### 0. Before install
+Install [CUDA](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
 
 ### 1. Make sure that dependencies and required tools are installed
   * `sudo apt-get install --assume-yes libpng12-dev libjpeg62-dev libtiff4-dev zlib1g-dev`
@@ -23,17 +36,20 @@ This repogitory was forked from openalpr/openalpr
  
 ### 4. Compile leptonica
 __You must exec `./autobuild` brefore `./configure`.__ See this [issue](https://github.com/tesseract-ocr/tesseract/issues/957) for more details.
+
 ```
 git clone https://github.com/DanBloomberg/leptonica
 cd leptonica
-./autobuild__
+./autobuild
 ./configure
 make
 sudo make install 
 ```
+If error occurs, see [compile leptonica](https://github.com/tesseract-ocr/tesseract/wiki/Compiling)
 
 ### 5. Compile tesseract
 Ensure that leptonica and tesseract are corrrect version [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling).
+
 ```
 git clone https://github.com/tesseract-ocr/tesseract
 cd tesseract
