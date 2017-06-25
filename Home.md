@@ -53,7 +53,7 @@ This repogitory was forked from openalpr/openalpr
   cd openalpr/src
 ```
 * update CMakeLists.txt
-```CMakeLists.txt
+```txt:CMakeLists.txt
     set(OpenCV_DIR "/usr/local/lib")  
     set(Tesseract_DIR "path_to_tesseract-ocr")  
     set(CMAKE_CXX_FLAGS "-std=c++11") #add a compile option
