@@ -24,51 +24,71 @@ This repogitory was forked from openalpr/openalpr
 ### 4. compile leptonica:
   * __You must exec `./autobuild` brefore `./configure`.__ See this [issue](https://github.com/tesseract-ocr/tesseract/issues/957) for more details.
 ```
-  git clone https://github.com/DanBloomberg/leptonica
-  cd leptonica
-  ./autobuild__
-  ./configure
-  make
-  sudo make install 
+git clone https://github.com/DanBloomberg/leptonica
+cd leptonica
+./autobuild__
+./configure
+make
+sudo make install 
 ```
 
 ### 5. compile tesseract:
 * Ensure that leptonica and tesseract are corrrect version [here](https://github.com/tesseract-ocr/tesseract/wiki/Compiling)
 ```
-  git clone https://github.com/tesseract-ocr/tesseract
-  cd tesseract
-  ./autogen.sh
-  ./configure
-  make
-  sudo make install
-  sudo ldconfig
+git clone https://github.com/tesseract-ocr/tesseract
+cd tesseract
+./autogen.sh
+./configure
+make
+sudo make install
+sudo ldconfig
 ```
 ### 6. clone openalpr repo
 ```
-  git clone https://github.com/openalpr/openalpr.git
+cd /usr/local/src
+git clone https://github.com/openalpr/openalpr.git
 ```
 
 ### 7. update CMakeLists.txt and compile openalpr
 ```
-  cd openalpr/src
+cd openalpr/src
 ```
-* update CMakeLists.txt
+* update CMakeLists.txt to add command below
 
 ``` shell
-    set(OpenCV_DIR "/usr/local/lib")  
-    set(Tesseract_DIR "path_to_tesseract-ocr")  
-    set(CMAKE_CXX_FLAGS "-std=c++11") #add a compile option
-    set(WITH_GPU_DETECTOR "1") #CUDA support
+set(OpenCV_DIR "/usr/local/lib")  
+set(Tesseract_DIR "path_to_tesseract-ocr")  
+set(CMAKE_CXX_FLAGS "-std=c++11") #add a compile option
+set(WITH_GPU_DETECTOR "1") #CUDA support
 ```
 
 * Comipile
 ```
-  mkdir build
-  cd build
-  cmake ..
-  make
+sudo mkdir build
+cd build
+sudo cmake ..
+sudo make
+```
+* Add symbolic links to /usr/local/bin/ (or ~/local/bin)
+```
+cd /usr/local/bin
+sudo ln -s /usr/local/src/openalpr/alpr .
+sudo ln -s /usr/local/src/openalpr/alprd .
+exec -l $SHELL
 ```
 
 ### 8. check CUDA support works
+* create file "openalpr.conf" to any location and add text below  
+
+``` shell
+detector=lbpgpu
 ```
+See /usr/local/share/openalpr/config/openalpr.defaults.conf for more info.  
+
+* exec alpr
 ```
+wget http://plates.openalpr.com/h786poj.jpg -O lp.jpg
+alpr --config openalpr.conf lp.jpg
+```
+if you have the following message, CUDA support well works 
+`--(!)Loaded CUDA classifier` 
